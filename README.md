@@ -30,7 +30,7 @@ The build gives you:
 - `dist/ExampleMod.zip`, ready to share
 - an auto-install into `<game>/Mods/ExampleMod/` (turn it off with `-p:Install=false`)
 
-Prism finds your game in the default Steam location. If it can't, copy `Directory.Build.example.props` to `Directory.Build.props` and set `<GamePath>`.
+Prism finds your game automatically by reading your Steam library list, so a game on another drive or an external volume works too. Auto-install puts the mod in the right folder for your loader. Both are set up and explained in [ExampleMod.csproj](ExampleMod.csproj). To force a path, uncomment `<GamePath>` there or set the `ADOFAI_PATH` environment variable.
 
 Needs the [.NET SDK](https://dotnet.microsoft.com/download) (any recent version) and ADOFAI installed.
 

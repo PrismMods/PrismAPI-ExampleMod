@@ -6,6 +6,18 @@
     <Authors>PrismMods</Authors>
     <!-- Auto-update: players get new GitHub releases of this repo automatically. -->
     <ModRepo>PrismMods/PrismAPI-ExampleMod</ModRepo>
+
+    <!-- Game folder. Commented out = auto-detect: Prism reads your Steam library list,
+         so installs on other drives / external volumes are found too.
+         (Also settable via Directory.Build.props or the ADOFAI_PATH env variable.) -->
+    <!-- <GamePath>D:\SteamLibrary\steamapps\common\A Dance of Fire and Ice</GamePath> -->
+
+    <!-- Auto-install: after every build, copy the mod into the game.
+         UnityModManager → Mods/ExampleMod/ (with Info.json), MelonLoader → Mods/ExampleMod.dll.
+         Set false to only build dist/ExampleMod.zip. -->
+    <Install>true</Install>
+    <!-- Optional: install somewhere else instead. -->
+    <!-- <InstallDir>D:\Mods\ExampleMod</InstallDir> -->
   </PropertyGroup>
   <Import Project="PrismAPI/Prism/Prism.targets" />
 </Project>

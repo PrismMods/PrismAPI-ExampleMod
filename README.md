@@ -2,14 +2,18 @@
 
 A complete A Dance of Fire and Ice mod built with [PrismAPI](https://github.com/PrismMods/PrismAPI). **Use this repo as a template for your own mod.**
 
-What it shows, in one file ([src/ExampleMod.cs](src/ExampleMod.cs)):
+Each file has one job:
 
-- a combo counter overlay that pops on perfects and shakes on misses
-- game events: `Game.Hit`, `Game.LevelStart`, `Game.Death`, `Game.Complete`
-- settings with an auto-generated settings screen (`Config` class)
-- a draggable window with a toggle, a slider and a button, opened with **F7**
-- a custom patch by name: `[Postfix("scrController.TogglePauseGame")]`
-- auto-update from this repo's GitHub releases
+| File | What it shows |
+|---|---|
+| [src/ExampleMod.cs](src/ExampleMod.cs) | the entry point: lifecycle (`OnEnable`, `OnUpdate`), wiring the parts together |
+| [src/Config.cs](src/Config.cs) | settings as plain fields, with an auto-generated settings screen (`[Range]`, `[Header]`, `[Tooltip]`, `KeyCode`, `Color`) |
+| [src/ComboTracker.cs](src/ComboTracker.cs) | game events (`Game.Hit`, `LevelStart`, `Death`, `Complete`) and `Scope.OnEnd` cleanup |
+| [src/UI/ComboOverlay.cs](src/UI/ComboOverlay.cs) | on-screen text with `Bind`, plus pop, shake and color animations |
+| [src/UI/StatsWindow.cs](src/UI/StatsWindow.cs) | a draggable window with live text, a toggle, a slider and buttons (opened with **F7**) |
+| [src/Patches/PausePatches.cs](src/Patches/PausePatches.cs) | a custom patch by name: `[Postfix("scrController.TogglePauseGame")]` |
+
+It also auto-updates from this repo's GitHub releases.
 
 One DLL runs on both UnityModManager and MelonLoader.
 

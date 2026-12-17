@@ -1,0 +1,6 @@
+bin/
+obj/
+dist/
+.DS_Store
+Directory.Build.props
+graphify-out/

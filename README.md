@@ -1,0 +1,50 @@
+# Prism Example Mod
+
+A complete A Dance of Fire and Ice mod built with [PrismAPI](https://github.com/PrismMods/PrismAPI). **Use this repo as a template for your own mod.**
+
+What it shows, in one file ([ExampleMod.cs](ExampleMod.cs)):
+
+- a combo counter overlay that pops on perfects and shakes on misses
+- game events: `Game.Hit`, `Game.LevelStart`, `Game.Death`, `Game.Complete`
+- settings with an auto-generated settings screen (`Config` class)
+- a draggable window with a toggle, a slider and a button, opened with **F7**
+- a custom patch by name: `[Postfix("scrController.TogglePauseGame")]`
+- auto-update from this repo's GitHub releases
+
+One DLL runs on both UnityModManager and MelonLoader.
+
+## Build
+
+```sh
+git clone --recursive https://github.com/PrismMods/PrismAPI-ExampleMod.git
+cd PrismAPI-ExampleMod
+dotnet build -c Release
+```
+
+The build gives you:
+
+- `dist/ExampleMod.zip`, ready to share
+- an auto-install into `<game>/Mods/ExampleMod/` (turn it off with `-p:Install=false`)
+
+Prism finds your game in the default Steam location. If it can't, copy `Directory.Build.example.props` to `Directory.Build.props` and set `<GamePath>`.
+
+Needs the [.NET SDK](https://dotnet.microsoft.com/download) (any recent version) and ADOFAI installed.
+
+## Make it yours
+
+1. In `ExampleMod.csproj`, change `ModId`, `ModName`, `Authors` and `ModRepo`.
+2. Rename `ExampleMod.cs` and write your mod. The [PrismAPI README](https://github.com/PrismMods/PrismAPI#2-cheat-sheet) has the full cheat sheet.
+3. Get Prism updates: `git submodule update --remote PrismAPI`.
+
+## Release (auto-update)
+
+1. Bump `<Version>` in the csproj and build.
+2. Create a GitHub release tagged with that version, e.g. `1.0.1`.
+3. Attach `dist/ExampleMod.zip` to the release.
+
+Players' copies pick up the release on their next launch.
+
+## Install a built mod
+
+- **UnityModManager:** unzip into `Mods/`.
+- **MelonLoader:** put `ExampleMod.dll` into `Mods/`.

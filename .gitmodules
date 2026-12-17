@@ -1,0 +1,3 @@
+[submodule "PrismAPI"]
+	path = PrismAPI
+	url = https://github.com/PrismMods/PrismAPI.git

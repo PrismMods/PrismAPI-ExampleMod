@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ModId>ExampleMod</ModId>
+    <ModName>Prism Example Mod</ModName>
+    <Version>1.0.0</Version>
+    <Authors>PrismMods</Authors>
+    <!-- Auto-update: players get new GitHub releases of this repo automatically. -->
+    <ModRepo>PrismMods/PrismAPI-ExampleMod</ModRepo>
+  </PropertyGroup>
+  <Import Project="PrismAPI/Prism/Prism.targets" />
+</Project>

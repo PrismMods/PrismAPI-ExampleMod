@@ -2,7 +2,7 @@
 
 A complete A Dance of Fire and Ice mod built with [PrismAPI](https://github.com/PrismMods/PrismAPI). **Use this repo as a template for your own mod.**
 
-What it shows, in one file ([ExampleMod.cs](ExampleMod.cs)):
+What it shows, in one file ([src/ExampleMod.cs](src/ExampleMod.cs)):
 
 - a combo counter overlay that pops on perfects and shakes on misses
 - game events: `Game.Hit`, `Game.LevelStart`, `Game.Death`, `Game.Complete`
@@ -33,7 +33,7 @@ Needs the [.NET SDK](https://dotnet.microsoft.com/download) (any recent version)
 ## Make it yours
 
 1. In `ExampleMod.csproj`, change `ModId`, `ModName`, `Authors` and `ModRepo`.
-2. Rename `ExampleMod.cs` and write your mod. The [PrismAPI README](https://github.com/PrismMods/PrismAPI#2-cheat-sheet) has the full cheat sheet.
+2. Write your mod in `src/` (any number of `.cs` files). The [PrismAPI README](https://github.com/PrismMods/PrismAPI#2-cheat-sheet) has the full cheat sheet.
 3. Get Prism updates: `git submodule update --remote PrismAPI`.
 
 ## Release (auto-update)
